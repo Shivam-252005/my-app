@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import dashboardBorderImage from "./assets/dashboard_border.png";
+import {
+  FaBell,
+  FaEnvelope,
+  FaHouse,
+  FaInstagram,
+  FaRegUser,
+  FaWandMagicSparkles,
+  FaYoutube,
+} from "react-icons/fa6";
 import loginBackgroundVideo from "./assets/login_background.mp4";
 import spaceTraverseVideo from "./assets/space_traverse.mp4";
 import welcomePlayerImage from "./assets/welcome_player.png";
@@ -49,7 +57,7 @@ export default function App() {
           visible={showWarpVideo}
         />
       )}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="sync">
         {appWindow === "intro" || appWindow === "warping" ? (
           <EntryScreen
             key="entry"
@@ -418,25 +426,73 @@ function HomeScreen({ onReset }) {
     >
       <div className="home-backdrop home-backdrop-left" aria-hidden="true" />
       <div className="home-backdrop home-backdrop-right" aria-hidden="true" />
-      <div className="home-frame">
-        <MotionImg
-          className="dashboard-border-overlay dashboard-border-overlay-frame"
-          src={dashboardBorderImage}
-          alt=""
-          aria-hidden="true"
-          initial={{ opacity: 0.78 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        />
-        <div className="home-frame-content">
+      <div className="home-frame container">
+        <div className="hex-border">
+          <div className="hex-cluster hex-cluster-top-left" aria-label="Quick links">
+            <button type="button" className="hex-action hex-action-home" onClick={onReset} aria-label="Back to entry">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaHouse />
+              </span>
+            </button>
+            <a className="hex-action hex-action-instagram" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaInstagram />
+              </span>
+            </a>
+            <a className="hex-action hex-action-youtube" href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaYoutube />
+              </span>
+            </a>
+            <a className="hex-action hex-action-contact" href="mailto:contact@example.com" aria-label="Contact">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaEnvelope />
+              </span>
+            </a>
+            <a className="hex-action hex-action-notification" href="#notifications" aria-label="Notifications">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaBell />
+              </span>
+            </a>
+            <a className="hex-action hex-action-skills" href="#skills" aria-label="Skills">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaWandMagicSparkles />
+              </span>
+            </a>
+            <a className="hex-action hex-action-profile" href="#profile" aria-label="Profile">
+              <span className="hex-action-icon" aria-hidden="true">
+                <FaRegUser />
+              </span>
+            </a>
+          </div>
+          <div className="hex-cluster hex-cluster-bottom-right" aria-hidden="true">
+            <button type="button" className="hex-node hex-node-btn b1" aria-label="Action 1" />
+            <button type="button" className="hex-node hex-node-btn b2" aria-label="Action 2" />
+            <button type="button" className="hex-node hex-node-btn b3" aria-label="Action 3" />
+            <button type="button" className="hex-node hex-node-btn b7" aria-label="Action 7" />
+            <button type="button" className="hex-node hex-node-btn b8" aria-label="Action 8" />
+            <button type="button" className="hex-node hex-node-btn b9" aria-label="Action 9" />
+            <button type="button" className="hex-node hex-node-btn b4" aria-label="Action 4" />
+            <button type="button" className="hex-node hex-node-btn b5" aria-label="Action 5" />
+            <button type="button" className="hex-node hex-node-btn b6" aria-label="Action 6" />
+          </div>
+          <div className="hex-cluster hex-cluster-bottom-left" aria-hidden="true">
+            <button type="button" className="hex-node hex-node-btn l1" aria-label="Left action 1" />
+            <button type="button" className="hex-node hex-node-btn l2" aria-label="Left action 2" />
+            <button type="button" className="hex-node hex-node-btn l3" aria-label="Left action 3" />
+            <button type="button" className="hex-node hex-node-btn l7" aria-label="Left action 7" />
+            <button type="button" className="hex-node hex-node-btn l8" aria-label="Left action 8" />
+            <button type="button" className="hex-node hex-node-btn l9" aria-label="Left action 9" />
+            <button type="button" className="hex-node hex-node-btn l4" aria-label="Left action 4" />
+            <button type="button" className="hex-node hex-node-btn l5" aria-label="Left action 5" />
+            <button type="button" className="hex-node hex-node-btn l6" aria-label="Left action 6" />
+          </div>
+          <div className="home-frame-content content">
           <header className="topbar">
             <div>
               <p className="eyebrow">Player One Interface</p>
               <h2 className="brand">Arcade Nexus</h2>
             </div>
-            <button type="button" className="ghost-button" onClick={onReset}>
-              Back To Entry
-            </button>
           </header>
 
           <section className="hero-card">
@@ -501,6 +557,7 @@ function HomeScreen({ onReset }) {
               </p>
             </article>
           </section>
+          </div>
         </div>
       </div>
     </MotionSection>
